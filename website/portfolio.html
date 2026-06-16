@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MD. Maksudur Rahman — Full Stack Web Developer</title>
+  <meta name="description" content="MD. Maksudur Rahman — Senior Full Stack Web Developer with 3+ years building scalable web apps for US & EU clients. React, Node.js, Next.js specialist." />
+  <meta name="keywords" content="full stack developer, web developer, React developer, Node.js, hire developer, freelance developer Bangladesh" />
+  <meta property="og:title" content="MD. Maksudur Rahman — Full Stack Web Developer" />
+  <meta property="og:description" content="Senior Full Stack Developer. React · Node.js · Next.js. Trusted by US & EU companies." />
+  <meta name="theme-color" content="#0a0a0f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== DESIGN TOKENS ===== */
+    :root {
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #07070d;
+      --bg-secondary: #0e0e18;
+      --bg-card: #12121f;
+      --bg-card-hover: #181828;
+      --bg-glass: rgba(255,255,255,0.04);
+      --bg-glass-hover: rgba(255,255,255,0.07);
+      --border: rgba(255,255,255,0.08);
+      --border-bright: rgba(255,255,255,0.14);
+      --text-primary: #f0f0f8;
+      --text-secondary: #8888aa;
+      --text-muted: #4a4a6a;
+      --accent: #6c63ff;
+      --accent-2: #00e5cc;
+      --accent-3: #ff6b6b;
+      --gradient-hero: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(108,99,255,0.25) 0%, transparent 70%);
+      --gradient-accent: linear-gradient(135deg, #6c63ff 0%, #00e5cc 100%);
+      --gradient-card: linear-gradient(135deg, rgba(108,99,255,0.08) 0%, rgba(0,229,204,0.05) 100%);
+      --shadow-card: 0 8px 40px rgba(0,0,0,0.4);
+      --shadow-glow: 0 0 40px rgba(108,99,255,0.15);
+      --noise-opacity: 0.03;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8f8fc;
+      --bg-secondary: #f0f0f8;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f5f5ff;
+      --bg-glass: rgba(0,0,0,0.03);
+      --bg-glass-hover: rgba(0,0,0,0.06);
+      --border: rgba(0,0,0,0.08);
+      --border-bright: rgba(0,0,0,0.14);
+      --text-primary: #0d0d1a;
+      --text-secondary: #4a4a6a;
+      --text-muted: #9090aa;
+      --accent: #5549e8;
+      --accent-2: #00b8a0;
+      --accent-3: #e84545;
+      --gradient-hero: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(85,73,232,0.12) 0%, transparent 70%);
+      --gradient-accent: linear-gradient(135deg, #5549e8 0%, #00b8a0 100%);
+      --gradient-card: linear-gradient(135deg, rgba(85,73,232,0.06) 0%, rgba(0,184,160,0.04) 100%);
+      --shadow-card: 0 4px 24px rgba(0,0,0,0.08);
+      --shadow-glow: 0 0 40px rgba(85,73,232,0.1);
+      --noise-opacity: 0.015;
+    }
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: var(--noise-opacity);
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    ::selection { background: var(--accent); color: #fff; }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.1; }
+
+    .display-xl {
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-label::before {
+      content: '';
+      width: 2rem;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    section { padding: clamp(5rem, 10vw, 8rem) 0; position: relative; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.25rem 0;
+      transition: all 0.3s var(--ease-out);
+    }
+
+    nav.scrolled {
+      background: rgba(7,7,13,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 0;
+    }
+
+    [data-theme="light"] nav.scrolled {
+      background: rgba(248,248,252,0.9);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.3s var(--ease-out);
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-actions { display: flex; align-items: center; gap: 1rem; }
+
+    .theme-toggle {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-glass);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .theme-toggle:hover {
+      background: var(--bg-glass-hover);
+      color: var(--text-primary);
+      border-color: var(--border-bright);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: 100px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: none;
+      transition: all 0.25s var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--gradient-accent);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(108,99,255,0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(108,99,255,0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-bright);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-glass);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm { padding: 0.5rem 1.25rem; font-size: 0.8rem; }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding-top: 6rem;
+      padding-bottom: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--gradient-hero);
+      pointer-events: none;
+    }
+
+    .hero-orb-1 {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(108,99,255,0.12) 0%, transparent 70%);
+      top: -200px;
+      right: -100px;
+      animation: float 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .hero-orb-2 {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,229,204,0.08) 0%, transparent 70%);
+      bottom: 0;
+      left: -100px;
+      animation: float 10s ease-in-out infinite reverse;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 1rem 0.45rem 0.55rem;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-bright);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 1.75rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #00e5cc;
+      box-shadow: 0 0 8px #00e5cc;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.85); }
+    }
+
+    .hero-name-gradient {
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin: 1.5rem 0 2.5rem;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem; }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* Hero avatar */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .avatar-frame {
+      width: clamp(260px, 30vw, 400px);
+      height: clamp(260px, 30vw, 400px);
+      border-radius: 40% 60% 55% 45% / 45% 55% 45% 55%;
+      background: var(--gradient-accent);
+      padding: 3px;
+      animation: morph 8s ease-in-out infinite;
+      position: relative;
+    }
+
+    @keyframes morph {
+      0%, 100% { border-radius: 40% 60% 55% 45% / 45% 55% 45% 55%; }
+      33% { border-radius: 55% 45% 40% 60% / 60% 40% 55% 45%; }
+      66% { border-radius: 45% 55% 60% 40% / 55% 45% 40% 60%; }
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 8vw, 7rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-card) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar-initials {
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      z-index: 1;
+    }
+
+    .avatar-glow {
+      position: absolute;
+      inset: -20%;
+      background: radial-gradient(circle at 50% 50%, rgba(108,99,255,0.15) 0%, transparent 60%);
+      animation: glow-pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes glow-pulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    /* Floating tech pills */
+    .tech-pill {
+      position: absolute;
+      background: var(--bg-card);
+      border: 1px solid var(--border-bright);
+      border-radius: 100px;
+      padding: 0.45rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      backdrop-filter: blur(10px);
+      white-space: nowrap;
+      box-shadow: var(--shadow-card);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .tech-pill-1 { top: 5%; left: -10%; animation-delay: 0s; color: var(--accent); }
+    .tech-pill-2 { top: 20%; right: -15%; animation-delay: 1.5s; color: var(--accent-2); }
+    .tech-pill-3 { bottom: 25%; left: -15%; animation-delay: 1s; color: var(--accent-3); }
+    .tech-pill-4 { bottom: 10%; right: -10%; animation-delay: 2s; color: var(--accent); }
+
+    /* ===== CARDS ===== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 2rem;
+      transition: all 0.3s var(--ease-out);
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-bright);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* ===== SECTION HEADER ===== */
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header.centered {
+      align-items: center;
+      text-align: center;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 540px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .section-header.centered .section-desc { margin: 0 auto; }
+
+    /* ===== ABOUT ===== */
+    #about { background: var(--bg-secondary); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-photo-wrap {
+      border-radius: 1.5rem;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      background: var(--gradient-card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .about-photo-placeholder {
+      font-family: var(--font-display);
+      font-size: 7rem;
+      font-weight: 800;
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: -1rem;
+      right: -1rem;
+      background: var(--gradient-accent);
+      color: #fff;
+      border-radius: 1rem;
+      padding: 1rem 1.5rem;
+      text-align: center;
+    }
+
+    .about-badge-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .about-badge-text { font-size: 0.75rem; opacity: 0.9; }
+
+    .about-content p {
+      color: var(--text-secondary);
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 1.25rem;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .highlight-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem;
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: 0.875rem;
+    }
+
+    .highlight-icon {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.5rem;
+      background: var(--gradient-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .highlight-text { font-size: 0.85rem; font-weight: 500; color: var(--text-primary); line-height: 1.4; }
+    .highlight-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+    /* ===== SKILLS ===== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-category {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 1.75rem;
+      transition: all 0.3s var(--ease-out);
+    }
+
+    .skill-category:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(108,99,255,0.15), var(--shadow-card);
+      transform: translateY(-3px);
+    }
+
+    .skill-category-header {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .skill-icon {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 0.75rem;
+      background: var(--gradient-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .skill-category-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      padding: 0.4rem 0.875rem;
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.2s;
+    }
+
+    .skill-tag:hover {
+      background: rgba(108,99,255,0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ===== SERVICES ===== */
+    #services { background: var(--bg-secondary); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 2rem;
+      transition: all 0.3s var(--ease-out);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gradient-card);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .service-card:hover::before { opacity: 1; }
+
+    .service-card:hover {
+      border-color: var(--border-bright);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .service-icon {
+      width: 3.25rem;
+      height: 3.25rem;
+      border-radius: 0.875rem;
+      background: var(--gradient-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+      font-weight: 300;
+    }
+
+    .service-arrow {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      border: 1px solid var(--border-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      transition: all 0.3s;
+      z-index: 1;
+    }
+
+    .service-card:hover .service-arrow {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      transform: rotate(45deg);
+    }
+
+    /* ===== PROJECTS ===== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      transition: all 0.35s var(--ease-out);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-card), var(--shadow-glow);
+      border-color: var(--border-bright);
+    }
+
+    .project-thumbnail {
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-thumb-bg {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      transition: transform 0.4s var(--ease-out);
+    }
+
+    .project-card:hover .project-thumb-bg {
+      transform: scale(1.05);
+    }
+
+    .project-category {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      padding: 0.3rem 0.75rem;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      color: #fff;
+    }
+
+    .project-body { padding: 1.5rem; }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .project-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+      font-weight: 300;
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stack-tag {
+      padding: 0.25rem 0.65rem;
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .project-links {
+      display: flex;
+      gap: 0.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ===== EXPERIENCE ===== */
+    #experience { background: var(--bg-secondary); }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 2.5rem;
+      padding-bottom: 3rem;
+    }
+
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2rem;
+      top: 0.3rem;
+      width: 0.875rem;
+      height: 0.875rem;
+      border-radius: 50%;
+      background: var(--gradient-accent);
+      box-shadow: 0 0 12px rgba(108,99,255,0.5);
+      transform: translateX(-50%);
+      margin-left: 1px;
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .timeline-role {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-company {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .timeline-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .timeline-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 2rem;
+      transition: all 0.3s var(--ease-out);
+      position: relative;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-bright);
+      box-shadow: var(--shadow-card);
+    }
+
+    .testimonial-quote {
+      font-size: 3rem;
+      line-height: 0.8;
+      color: var(--accent);
+      font-family: Georgia, serif;
+      margin-bottom: 0.75rem;
+      opacity: 0.5;
+    }
+
+    .testimonial-text {
+      font-size: 0.925rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+      font-style: italic;
+    }
+
+    .testimonial-author { display: flex; align-items: center; gap: 0.875rem; }
+
+    .author-avatar {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+      background: var(--gradient-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .author-role {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .stars {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      color: #fbbf24;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+    }
+
+    /* ===== WHY HIRE ===== */
+    #why-hire { background: var(--bg-secondary); position: relative; overflow: hidden; }
+
+    .why-hire-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 1.25rem;
+      padding: 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      transition: all 0.3s var(--ease-out);
+    }
+
+    .why-item:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+      transform: translateX(4px);
+    }
+
+    .why-icon {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 0.75rem;
+      background: var(--gradient-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .why-title { font-weight: 700; margin-bottom: 0.35rem; font-size: 0.95rem; }
+    .why-desc { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; font-weight: 300; }
+
+    /* ===== CONTACT ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      transition: all 0.2s;
+    }
+
+    .contact-item:hover {
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .contact-item-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.625rem;
+      background: var(--gradient-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; }
+    .contact-item-value { font-size: 0.9rem; font-weight: 500; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+
+    .form-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.03em;
+    }
+
+    .form-input, .form-textarea {
+      padding: 0.9rem 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 0.875rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      transition: all 0.2s;
+      outline: none;
+      width: 100%;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(108,99,255,0.12);
+    }
+
+    .form-textarea { resize: vertical; min-height: 130px; }
+
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--text-muted); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 3rem 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.2rem;
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .footer-copy {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .footer-social { display: flex; gap: 0.75rem; }
+
+    .social-btn {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .social-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ===== SCROLL ANIMATION ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ===== GRADIENT DIVIDER ===== */
+    .gradient-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0.3;
+    }
+
+    /* ===== MOBILE NAV ===== */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--bg-primary);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .mobile-nav.open { display: flex; }
+
+    .mobile-nav a {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-visual { order: -1; }
+      .hero-cta { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-subtitle { margin-left: auto; margin-right: auto; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-visual { max-width: 320px; margin: 0 auto; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .tech-pill { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .about-highlights { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">MR.</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme" id="themeBtn">☀️</button>
+        <a href="#contact" class="btn btn-primary btn-sm" style="display:none" id="navCta">Hire Me</a>
+        <button class="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button onclick="toggleMobileNav()" style="position:absolute;top:2rem;right:2rem;background:none;border:none;font-size:1.75rem;color:var(--text-primary);">✕</button>
+  <a href="#about" onclick="toggleMobileNav()">About</a>
+  <a href="#skills" onclick="toggleMobileNav()">Skills</a>
+  <a href="#services" onclick="toggleMobileNav()">Services</a>
+  <a href="#projects" onclick="toggleMobileNav()">Projects</a>
+  <a href="#experience" onclick="toggleMobileNav()">Experience</a>
+  <a href="#contact" onclick="toggleMobileNav()">Contact</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orb-1"></div>
+  <div class="hero-orb-2"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge" style="animation: fadeInDown 0.6s var(--ease-out) both;">
+          <span class="hero-badge-dot"></span>
+          Available for new projects
+        </div>
+
+        <h1 class="display-xl" style="animation: fadeInUp 0.7s var(--ease-out) 0.1s both;">
+          Building<br>
+          <span class="hero-name-gradient">Digital Products</span><br>
+          That Scale.
+        </h1>
+
+        <p class="hero-subtitle" style="animation: fadeInUp 0.7s var(--ease-out) 0.2s both;">
+          I'm <strong style="color:var(--text-primary)">MD. Maksudur Rahman</strong> — a Full Stack Web Developer with 3+ years crafting high-performance web applications for US & EU companies. I turn complex problems into elegant, scalable solutions.
+        </p>
+
+        <div class="hero-cta" style="animation: fadeInUp 0.7s var(--ease-out) 0.3s both;">
+          <a href="#contact" class="btn btn-primary">
+            <span>⚡</span> Hire Me Now
+          </a>
+          <a href="#projects" class="btn btn-outline">View My Work</a>
+          <a href="#contact" class="btn btn-outline">Let's Talk</a>
+        </div>
+
+        <div class="hero-stats" style="animation: fadeInUp 0.7s var(--ease-out) 0.4s both;">
+          <div>
+            <div class="hero-stat-num">3+</div>
+            <div class="hero-stat-label">Years Experience</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">50+</div>
+            <div class="hero-stat-label">Projects Delivered</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">30+</div>
+            <div class="hero-stat-label">Happy Clients</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">100%</div>
+            <div class="hero-stat-label">On-Time Delivery</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" style="animation: fadeIn 1s var(--ease-out) 0.2s both;">
+        <div class="avatar-frame">
+          <div class="avatar-inner">
+            <div class="avatar-glow"></div>
+            <span class="avatar-initials"><img src="mypict.png" alt="My Pic"></span>
+          </div>
+        </div>
+        <div class="tech-pill tech-pill-1">⚛ React.js</div>
+        <div class="tech-pill tech-pill-2">🟢 Node.js</div>
+        <div class="tech-pill tech-pill-3">▲ Next.js</div>
+        <div class="tech-pill tech-pill-4">🍃 MongoDB</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-photo-wrap">
+          <span class="about-photo-placeholder"><img src="IMG-3588.jpg" alt="My Picture"></span>
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-num">3+</div>
+          <div class="about-badge-text">Years of<br>Excellence</div>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <div class="section-header reveal">
+          <span class="section-label">About Me</span>
+          <h2 class="section-title">The Developer Behind the Code</h2>
+        </div>
+
+        <p class="reveal reveal-delay-1">I'm a passionate Full Stack Web Developer who believes great software is the intersection of technical precision and creative thinking. Over the past 3+ years, I've had the privilege of working with innovative companies across the US and EU — delivering products that don't just work, but <em>perform</em>.</p>
+
+        <p class="reveal reveal-delay-2">My expertise spans the entire web stack: from pixel-perfect React frontends to robust Node.js APIs and optimized database architectures. I don't just write code — I architect solutions that are maintainable, scalable, and built to grow with your business.</p>
+
+        <p class="reveal reveal-delay-2">What sets me apart is my obsession with quality. Every project I take on receives my full commitment — clean code, clear communication, and delivery that respects your timeline and budget.</p>
+
+        <div class="about-highlights reveal reveal-delay-3">
+          <div class="highlight-item">
+            <div class="highlight-icon">🌍</div>
+            <div>
+              <div class="highlight-text">International Experience</div>
+              <div class="highlight-sub">US & EU clients served</div>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">⚡</div>
+            <div>
+              <div class="highlight-text">Performance-First</div>
+              <div class="highlight-sub">Speed & optimization focus</div>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">🔒</div>
+            <div>
+              <div class="highlight-text">Clean Codebase</div>
+              <div class="highlight-sub">Scalable architecture</div>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">💬</div>
+            <div>
+              <div class="highlight-text">Fast Communication</div>
+              <div class="highlight-sub">Always responsive</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gradient-divider"></div>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="section-label">Technical Stack</span>
+      <h2 class="section-title">Tools I Master</h2>
+      <p class="section-desc">A carefully curated technology stack chosen for performance, scalability, and modern development practices.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-category reveal reveal-delay-1">
+        <div class="skill-category-header">
+          <div class="skill-icon">🎨</div>
+          <div class="skill-category-title">Frontend</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">HTML5</span>
+          <span class="skill-tag">CSS3</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">React.js</span>
+          <span class="skill-tag">Next.js</span>
+          <span class="skill-tag">Tailwind CSS</span>
+        </div>
+      </div>
+
+      <div class="skill-category reveal reveal-delay-2">
+        <div class="skill-category-header">
+          <div class="skill-icon">⚙️</div>
+          <div class="skill-category-title">Backend</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Express.js</span>
+          <span class="skill-tag">REST API</span>
+          <span class="skill-tag">JWT Auth</span>
+          <span class="skill-tag">Middleware</span>
+        </div>
+      </div>
+
+      <div class="skill-category reveal reveal-delay-3">
+        <div class="skill-category-header">
+          <div class="skill-icon">🗄️</div>
+          <div class="skill-category-title">Database</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">Firebase</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">Mongoose</span>
+        </div>
+      </div>
+
+      <div class="skill-category reveal reveal-delay-1">
+        <div class="skill-category-header">
+          <div class="skill-icon">🛠️</div>
+          <div class="skill-category-title">Tools & DevOps</div>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">GitHub</span>
+          <span class="skill-tag">Vercel</span>
+          <span class="skill-tag">Netlify</span>
+          <span class="skill-tag">Deployment</span>
+          <span class="skill-tag">API Integration</span>
+          <span class="skill-tag">Performance Optimization</span>
+          <span class="skill-tag">Responsive Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="section-label">What I Offer</span>
+      <h2 class="section-title">Services Built for Growth</h2>
+      <p class="section-desc">From concept to deployment — I deliver end-to-end web solutions that drive results for your business.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon">🚀</div>
+        <div class="service-title">Full Stack Development</div>
+        <div class="service-desc">Complete web applications from database architecture to polished frontend UI. Built for performance, security, and scale from day one.</div>
+        <div class="service-arrow">→</div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">⚛️</div>
+        <div class="service-title">Frontend Development</div>
+        <div class="service-desc">Pixel-perfect, responsive interfaces with React.js & Next.js. Smooth animations, high performance scores, and delightful user experiences.</div>
+        <div class="service-arrow">→</div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon">🔧</div>
+        <div class="service-title">Backend Development</div>
+        <div class="service-desc">Robust, scalable server-side systems with Node.js & Express. Clean architecture, secure authentication, and efficient database design.</div>
+        <div class="service-arrow">→</div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon">📱</div>
+        <div class="service-title">Responsive Web Design</div>
+        <div class="service-desc">Mobile-first designs that look stunning on every device. Fast loading, accessibility-compliant, and conversion-optimized layouts.</div>
+        <div class="service-arrow">→</div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">🔌</div>
+        <div class="service-title">API Development & Integration</div>
+        <div class="service-desc">Custom REST APIs and seamless third-party integrations — payment gateways, CRMs, analytics, and more. Well-documented and maintainable.</div>
+        <div class="service-arrow">→</div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon">☁️</div>
+        <div class="service-title">SaaS Development</div>
+        <div class="service-desc">Multi-tenant SaaS platforms with subscription billing, role-based access, and scalable infrastructure ready to handle rapid user growth.</div>
+        <div class="service-arrow">→</div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon">🔄</div>
+        <div class="service-title">Website Redesign</div>
+        <div class="service-desc">Transform outdated websites into modern, high-converting digital assets. Performance improvements, UX overhauls, and brand elevation.</div>
+        <div class="service-arrow">→</div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">⚡</div>
+        <div class="service-title">Bug Fixing & Optimization</div>
+        <div class="service-desc">Diagnose and resolve critical bugs fast. Performance tuning, code refactoring, and security hardening to keep your app running at peak.</div>
+        <div class="service-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="section-label">Featured Work</span>
+      <h2 class="section-title">Projects That Deliver</h2>
+      <p class="section-desc">A selection of real-world applications built with purpose, precision, and a relentless focus on user experience.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-thumbnail">
+          <div class="project-thumb-bg" style="background: linear-gradient(135deg, #1a1a3e 0%, #2d1b69 100%);">🛒</div>
+          <span class="project-category">E-Commerce</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">NexMart — SaaS E-Commerce Platform</div>
+          <div class="project-desc">Full-featured multi-vendor marketplace with real-time inventory, Stripe payments, admin dashboard, and advanced filtering. Handles 10k+ concurrent users.</div>
+          <div class="project-stack">
+            <span class="stack-tag">Next.js</span>
+            <span class="stack-tag">Node.js</span>
+            <span class="stack-tag">MongoDB</span>
+            <span class="stack-tag">Stripe</span>
+            <span class="stack-tag">Redis</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="btn btn-primary btn-sm">🔗 Live Demo</a>
+            <a href="#" class="btn btn-outline btn-sm">⌥ GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-thumbnail">
+          <div class="project-thumb-bg" style="background: linear-gradient(135deg, #0d2137 0%, #0a4d68 100%);">📊</div>
+          <span class="project-category">SaaS / Dashboard</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">DataSync — Analytics Dashboard</div>
+          <div class="project-desc">Real-time business analytics platform with interactive charts, KPI tracking, CSV exports, and multi-user role-based access for enterprise clients.</div>
+          <div class="project-stack">
+            <span class="stack-tag">React.js</span>
+            <span class="stack-tag">Express.js</span>
+            <span class="stack-tag">MySQL</span>
+            <span class="stack-tag">Chart.js</span>
+            <span class="stack-tag">JWT</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="btn btn-primary btn-sm">🔗 Live Demo</a>
+            <a href="#" class="btn btn-outline btn-sm">⌥ GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-3">
+        <div class="project-thumbnail">
+          <div class="project-thumb-bg" style="background: linear-gradient(135deg, #1a3a1a 0%, #2d6e2d 100%);">💼</div>
+          <span class="project-category">Job Platform</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">TalentHub — Job Marketplace</div>
+          <div class="project-desc">End-to-end job platform connecting employers and candidates with smart matching, applicant tracking, resume parsing, and video interview tools.</div>
+          <div class="project-stack">
+            <span class="stack-tag">Next.js</span>
+            <span class="stack-tag">Node.js</span>
+            <span class="stack-tag">MongoDB</span>
+            <span class="stack-tag">Firebase</span>
+            <span class="stack-tag">Tailwind</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="btn btn-primary btn-sm">🔗 Live Demo</a>
+            <a href="#" class="btn btn-outline btn-sm">⌥ GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-thumbnail">
+          <div class="project-thumb-bg" style="background: linear-gradient(135deg, #3a1a00 0%, #7c3a00 100%);">🏠</div>
+          <span class="project-category">Real Estate</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">PropFind — Real Estate Platform</div>
+          <div class="project-desc">Property listing platform with geolocation search, virtual tours, mortgage calculator, agent management, and real-time chat between buyers and agents.</div>
+          <div class="project-stack">
+            <span class="stack-tag">React.js</span>
+            <span class="stack-tag">Node.js</span>
+            <span class="stack-tag">MongoDB</span>
+            <span class="stack-tag">Google Maps</span>
+            <span class="stack-tag">Socket.io</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="btn btn-primary btn-sm">🔗 Live Demo</a>
+            <a href="#" class="btn btn-outline btn-sm">⌥ GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-thumbnail">
+          <div class="project-thumb-bg" style="background: linear-gradient(135deg, #1a0a2e 0%, #4a1a8a 100%);">📚</div>
+          <span class="project-category">EdTech</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">LearnFlow — LMS Platform</div>
+          <div class="project-desc">Modern learning management system with video courses, progress tracking, quizzes, certificates, instructor dashboards, and Stripe subscription billing.</div>
+          <div class="project-stack">
+            <span class="stack-tag">Next.js</span>
+            <span class="stack-tag">Express.js</span>
+            <span class="stack-tag">MongoDB</span>
+            <span class="stack-tag">Stripe</span>
+            <span class="stack-tag">Cloudinary</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="btn btn-primary btn-sm">🔗 Live Demo</a>
+            <a href="#" class="btn btn-outline btn-sm">⌥ GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-3">
+        <div class="project-thumbnail">
+          <div class="project-thumb-bg" style="background: linear-gradient(135deg, #0a1a2e 0%, #0a3d6b 100%);">🏥</div>
+          <span class="project-category">HealthTech</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">MediBook — Healthcare Booking</div>
+          <div class="project-desc">Doctor appointment booking system with patient records, prescription management, telemedicine video calls, and secure HIPAA-compliant data handling.</div>
+          <div class="project-stack">
+            <span class="stack-tag">React.js</span>
+            <span class="stack-tag">Node.js</span>
+            <span class="stack-tag">MySQL</span>
+            <span class="stack-tag">Twilio</span>
+            <span class="stack-tag">Firebase</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="btn btn-primary btn-sm">🔗 Live Demo</a>
+            <a href="#" class="btn btn-outline btn-sm">⌥ GitHub</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Career Journey</span>
+      <h2 class="section-title">Professional Experience</h2>
+      <p class="section-desc">A track record of delivering high-impact work for companies across the globe.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item reveal reveal-delay-1">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2023 — Present</div>
+        <div class="timeline-role">Senior Full Stack Developer</div>
+        <div class="timeline-company">🇺🇸 TechVenture Labs — San Francisco, USA (Remote)</div>
+        <div class="timeline-desc">Leading the development of a high-traffic SaaS platform serving 50,000+ users. Architected microservices infrastructure, reduced API response times by 60%, and mentored junior developers. Delivered 12 major feature releases on schedule.</div>
+        <div class="timeline-tags">
+          <span class="skill-tag">Next.js</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">AWS</span>
+          <span class="skill-tag">TypeScript</span>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-2">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2022 — 2023</div>
+        <div class="timeline-role">Full Stack Developer</div>
+        <div class="timeline-company">🇩🇪 DigitalCraft GmbH — Berlin, Germany (Remote)</div>
+        <div class="timeline-desc">Built and maintained 8+ client-facing web applications for German enterprise clients. Developed a custom CMS that reduced content update time by 80%. Integrated complex third-party APIs including payment processors and logistics providers.</div>
+        <div class="timeline-tags">
+          <span class="skill-tag">React.js</span>
+          <span class="skill-tag">Express.js</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">Firebase</span>
+          <span class="skill-tag">Tailwind CSS</span>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-3">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2021 — 2022</div>
+        <div class="timeline-role">Frontend Developer</div>
+        <div class="timeline-company">🇬🇧 Pixel & Scale Ltd — London, UK (Remote)</div>
+        <div class="timeline-desc">Developed responsive, performant frontends for B2B SaaS products. Improved Core Web Vitals scores across 5 products, achieving top performance ratings. Collaborated closely with UK-based design and product teams in an agile environment.</div>
+        <div class="timeline-tags">
+          <span class="skill-tag">React.js</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">CSS3</span>
+          <span class="skill-tag">REST API</span>
+          <span class="skill-tag">Git</span>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-4">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2021</div>
+        <div class="timeline-role">Junior Web Developer</div>
+        <div class="timeline-company">💼 Freelance & Open Source</div>
+        <div class="timeline-desc">Built first production web applications, contributed to open-source projects, and established a foundation of best practices through self-directed learning and real-world client work across various industries.</div>
+        <div class="timeline-tags">
+          <span class="skill-tag">HTML/CSS</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">React.js</span>
+          <span class="skill-tag">Node.js</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="section-label">Client Reviews</span>
+      <h2 class="section-title">What Clients Say</h2>
+      <p class="section-desc">Don't just take my word for it. Here's what the people I've worked with have to say.</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">Maksudur delivered exceptional work on our SaaS platform. The code quality was outstanding, the communication was seamless, and he delivered two weeks ahead of schedule. We've already signed him for our next project.</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">JM</div>
+          <div>
+            <div class="author-name">James Mitchell</div>
+            <div class="author-role">CTO · TechVenture Labs, USA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">Working with Maksudur was a game-changer for our startup. He understood our vision immediately and translated it into a beautiful, high-performing application. His technical depth and problem-solving ability is rare to find.</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">SH</div>
+          <div>
+            <div class="author-name">Sophie Hartmann</div>
+            <div class="author-role">Founder · DigitalCraft GmbH, Germany</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">Maksudur is the kind of developer every startup needs. He's proactive, asks the right questions, and produces clean, maintainable code. Our platform performance improved by 65% after his optimization work. Highly recommended.</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">AW</div>
+          <div>
+            <div class="author-name">Andrew Williams</div>
+            <div class="author-role">Product Lead · Pixel & Scale, UK</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">I've hired many developers over the years, but Maksudur stands out. He delivered a complex e-commerce platform on time, within budget, with zero bugs at launch. His attention to detail and code quality is truly elite level.</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">LB</div>
+          <div>
+            <div class="author-name">Lucas Bernard</div>
+            <div class="author-role">CEO · InnoScale Solutions, France</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">Our healthcare booking platform needed a complete rebuild. Maksudur not only rebuilt it beautifully but also implemented features we hadn't even thought of. The result exceeded all our expectations. A true professional.</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">RT</div>
+          <div>
+            <div class="author-name">Rachel Thompson</div>
+            <div class="author-role">Operations Director · MediCare Tech, USA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">Maksudur has an incredible ability to take a rough concept and turn it into a polished, production-ready product. His full-stack expertise saved us from hiring 3 separate developers. Will hire again without hesitation.</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">MK</div>
+          <div>
+            <div class="author-name">Marco Klein</div>
+            <div class="author-role">Startup Founder · NexGen Ventures, Netherlands</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY HIRE ===== -->
+<section id="why-hire">
+  <div class="container">
+    <div class="section-header centered reveal">
+      <span class="section-label">Why Choose Me</span>
+      <h2 class="section-title">The Difference Is in the Details</h2>
+      <p class="section-desc">Working with me isn't just hiring a developer — it's gaining a dedicated partner invested in your project's success.</p>
+    </div>
+
+    <div class="why-hire-grid">
+      <div class="why-item reveal reveal-delay-1">
+        <div class="why-icon">🏆</div>
+        <div>
+          <div class="why-title">3+ Years of Proven Experience</div>
+          <div class="why-desc">Deep expertise across the full stack with a portfolio of 50+ successful projects delivered for clients globally.</div>
+        </div>
+      </div>
+
+      <div class="why-item reveal reveal-delay-2">
+        <div class="why-icon">🌍</div>
+        <div>
+          <div class="why-title">International Track Record</div>
+          <div class="why-desc">Experience working with US, UK, German, and French companies means I understand international standards, communication styles, and expectations.</div>
+        </div>
+      </div>
+
+      <div class="why-item reveal reveal-delay-3">
+        <div class="why-icon">✨</div>
+        <div>
+          <div class="why-title">Clean, Scalable Code</div>
+          <div class="why-desc">Every line of code is written with future maintainability in mind. Well-structured, documented, and built to grow with your business.</div>
+        </div>
+      </div>
+
+      <div class="why-item reveal reveal-delay-1">
+        <div class="why-icon">⏰</div>
+        <div>
+          <div class="why-title">On-Time Delivery, Every Time</div>
+          <div class="why-desc">100% on-time project completion rate. I set realistic deadlines, communicate proactively, and deliver what I promise — always.</div>
+        </div>
+      </div>
+
+      <div class="why-item reveal reveal-delay-2">
+        <div class="why-icon">💬</div>
+        <div>
+          <div class="why-title">Fast, Clear Communication</div>
+          <div class="why-desc">Regular updates, quick responses, and transparent progress reports. You're never left wondering where your project stands.</div>
+        </div>
+      </div>
+
+      <div class="why-item reveal reveal-delay-3">
+        <div class="why-icon">🔍</div>
+        <div>
+          <div class="why-title">Problem-First Mindset</div>
+          <div class="why-desc">I don't just build what you ask — I think critically about your goals to ensure the solution truly solves the right problem.</div>
+        </div>
+      </div>
+
+      <div class="why-item reveal reveal-delay-1">
+        <div class="why-icon">⚡</div>
+        <div>
+          <div class="why-title">Performance-Focused Development</div>
+          <div class="why-desc">Every project is optimized for speed, Core Web Vitals, and user experience. Fast apps convert better and rank higher in search.</div>
+        </div>
+      </div>
+
+      <div class="why-item reveal reveal-delay-2">
+        <div class="why-icon">🔒</div>
+        <div>
+          <div class="why-title">Security & Best Practices</div>
+          <div class="why-desc">Authentication, data validation, OWASP guidelines — security is built in from the start, not bolted on as an afterthought.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Let's Work Together</span>
+      <h2 class="section-title">Start Your Project Today</h2>
+      <p class="section-desc">Have a project in mind? I'd love to hear about it. Let's discuss how I can help bring your vision to life.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div>
+          <p style="color:var(--text-secondary);line-height:1.8;font-weight:300;font-size:0.95rem;margin-bottom:1.5rem;">
+            I'm currently available for freelance projects, long-term contracts, and full-time remote positions. Whether you're a startup building from scratch or an established company scaling your product, I'm here to help.
+          </p>
+          <p style="color:var(--text-secondary);line-height:1.8;font-weight:300;font-size:0.95rem;">
+            Typical response time: <strong style="color:var(--accent)">under 4 hours</strong>
+          </p>
+        </div>
+
+        <a href="mailto:maksudurrahmanjihad@gmail.com" class="contact-item reveal reveal-delay-1" style="text-decoration:none;">
+          <div class="contact-item-icon">📧</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value">maksudurrahmanjihad@gmail.com</div>
+          </div>
+        </a>
+
+        <a href="https://www.linkedin.com/in/md-maksudur-rahman-2ba884376?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="contact-item reveal reveal-delay-2" style="text-decoration:none;">
+          <div class="contact-item-icon">💼</div>
+          <div>
+            <div class="contact-item-label">LinkedIn</div>
+            <div class="contact-item-value">MD. Maksudur Rahman</div>
+          </div>
+        </a>
+
+        <a href="https://github.com/mrjihaddu1999-glitch" target="_blank" class="contact-item reveal reveal-delay-3" style="text-decoration:none;">
+          <div class="contact-item-icon">⌥</div>
+          <div>
+            <div class="contact-item-label">GitHub</div>
+            <div class="contact-item-value">github.com/mrjihaddu1999-glitch</div>
+          </div>
+        </a>
+
+        <a href="https://wa.me/8801632846756" target="_blank" class="contact-item reveal reveal-delay-4" style="text-decoration:none;">
+          <div class="contact-item-icon">💬</div>
+          <div>
+            <div class="contact-item-label">WhatsApp</div>
+            <div class="contact-item-value">+880 1632846756</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <div class="card" style="padding:2.25rem;">
+          <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;margin-bottom:0.5rem;">Send a Message</h3>
+          <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:2rem;font-weight:300;">I'll get back to you within 4 hours.</p>
+
+          <div class="contact-form" id="contactForm">
+            <div class="form-group">
+              <label class="form-label">Your Name *</label>
+              <input type="text" class="form-input" placeholder="Elon Musk" id="nameInput" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address *</label>
+              <input type="email" class="form-input" placeholder="spacex@email.com" id="emailInput" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Budget Range</label>
+              <select class="form-input" id="budgetInput" style="appearance:none;cursor:pointer;">
+                <option value="" disabled selected>Select your budget</option>
+                <option>$350 – $800</option>
+                <option>$800 – $2,000</option>
+                <option>$2,000 – $5,000</option>
+                <option>$5,000+</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Project Details *</label>
+              <textarea class="form-textarea" placeholder="Tell me about your project, goals, and timeline..." id="messageInput"></textarea>
+            </div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="handleSubmit()">
+              <span>🚀</span> Send Message
+            </button>
+          </div>
+
+          <div id="successMsg" style="display:none;text-align:center;padding:2rem 0;">
+            <div style="font-size:3rem;margin-bottom:1rem;">✅</div>
+            <div style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;margin-bottom:0.5rem;">Message Sent!</div>
+            <div style="color:var(--text-secondary);font-size:0.875rem;font-weight:300;">Thank you for reaching out. I'll get back to you within 4 hours.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">MD. Maksudur Rahman</div>
+      <div class="footer-copy">
+        © 2025 MD. Maksudur Rahman · Full Stack Web Developer<br>
+        <span style="font-size:0.75rem;opacity:0.6;">Built with precision and passion.</span>
+      </div>
+      <div class="footer-social">
+        <a href="mailto:maksudurrahmanjihad@gmail.com" class="social-btn" title="Email">📧</a>
+        <a href="https://www.linkedin.com/in/md-maksudur-rahman-2ba884376?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="social-btn" title="LinkedIn">💼</a>
+        <a href="https://github.com/mrjihaddu1999-glitch" target="_blank" class="social-btn" title="GitHub">⌥</a>
+        <a href="https://wa.me/8801632846756" target="_blank" class="social-btn" title="WhatsApp">💬</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== SCROLL TO TOP ===== -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top" style="
+  position:fixed;bottom:2rem;right:2rem;
+  width:3rem;height:3rem;border-radius:50%;
+  background:var(--gradient-accent);
+  color:#fff;border:none;font-size:1.1rem;
+  box-shadow:0 4px 20px rgba(108,99,255,0.4);
+  opacity:0;transform:translateY(20px);
+  transition:all 0.3s var(--ease-out);
+  z-index:500;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+">↑</button>
+
+<style>
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+
+<script>
+  // ===== THEME =====
+  function toggleTheme() {
+    const html = document.documentElement;
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
+  }
+
+  // ===== NAV SCROLL =====
+  const navbar = document.getElementById('navbar');
+  const navCta = document.getElementById('navCta');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      navbar.classList.add('scrolled');
+      navCta.style.display = 'inline-flex';
+    } else {
+      navbar.classList.remove('scrolled');
+      navCta.style.display = 'none';
+    }
+    // Scroll top button
+    const btn = document.getElementById('scrollTop');
+    if (window.scrollY > 500) {
+      btn.style.opacity = '1';
+      btn.style.transform = 'translateY(0)';
+    } else {
+      btn.style.opacity = '0';
+      btn.style.transform = 'translateY(20px)';
+    }
+  });
+
+  // ===== MOBILE NAV =====
+  function toggleMobileNav() {
+    document.getElementById('mobileNav').classList.toggle('open');
+    document.body.style.overflow =
+      document.getElementById('mobileNav').classList.contains('open') ? 'hidden' : '';
+  }
+
+  // ===== REVEAL ON SCROLL =====
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ===== CONTACT FORM =====
+  function handleSubmit() {
+    const name = document.getElementById('nameInput').value.trim();
+    const email = document.getElementById('emailInput').value.trim();
+    const message = document.getElementById('messageInput').value.trim();
+    if (!name || !email || !message) {
+      alert('Please fill in your name, email, and project details.');
+      return;
+    }
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+
+  // ===== SMOOTH ACTIVE NAV =====
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      if (window.scrollY >= sectionTop) current = section.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current
+        ? 'var(--accent)'
+        : '';
+    });
+  });
+
+  // ===== CURSOR GLOW =====
+  const cursor = document.createElement('div');
+  cursor.style.cssText = `
+    position:fixed;pointer-events:none;z-index:9998;
+    width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle,rgba(108,99,255,0.06) 0%,transparent 70%);
+    transform:translate(-50%,-50%);
+    transition:opacity 0.3s;
+    top:0;left:0;
+  `;
+  document.body.appendChild(cursor);
+
+  window.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+</script>
+</body>
+</html>
